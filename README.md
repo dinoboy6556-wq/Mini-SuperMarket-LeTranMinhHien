@@ -3,7 +3,8 @@
 
 > **Môn học:** Lập trình Ứng dụng .NET Core (Mã môn: 229162)  
 > **Bài thực hành:** Buổi 1 – Xây dựng RESTful Web API (In-Memory) & Kết nối WinForms Client (CRUD)
-
+> **Họ tên:** Lê Trần Minh Hiền 
+> **MSSV:** 2124110310
 
 ---
 
