@@ -1,213 +1,127 @@
-﻿namespace MiniSupermarket.WinForms
+namespace MiniSupermarket.WinForms
 {
     partial class FormCategoryManagement
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            if (disposing && (components != null))
-            {
-                components.Dispose();
-            }
+            if (disposing && components != null) components.Dispose();
             base.Dispose(disposing);
         }
 
-        #region Windows Form Designer generated code
-
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
-            label1 = new Label();
-            txtKeyword = new TextBox();
-            btnSearch = new Button();
-            label2 = new Label();
-            txtId = new TextBox();
-            btnLoad = new Button();
-            btnAdd = new Button();
-            btnUpdate = new Button();
-            btnDelete = new Button();
-            dgvCategories = new DataGridView();
-            txtCategoryName = new TextBox();
-            txtDescription = new TextBox();
-            label3 = new Label();
-            label4 = new Label();
+            label1 = new Label(); txtKeyword = new TextBox(); btnSearch = new Button();
+            label2 = new Label(); txtId = new TextBox(); btnLoad = new Button();
+            btnAdd = new Button(); btnUpdate = new Button(); btnDelete = new Button();
+            dgvCategories = new DataGridView(); txtCategoryName = new TextBox();
+            txtDescription = new TextBox(); label3 = new Label(); label4 = new Label();
+
+            var root = new TableLayoutPanel();
+            var heading = new Panel(); var title = new Label(); var subtitle = new Label();
+            var searchCard = new Panel(); var searchLayout = new TableLayoutPanel();
+            var editCard = new Panel(); var editLayout = new TableLayoutPanel();
+            var fields = new TableLayoutPanel(); var actions = new FlowLayoutPanel();
+            var listCard = new Panel(); var listLayout = new TableLayoutPanel(); var listTitle = new Label();
+
             ((System.ComponentModel.ISupportInitialize)dgvCategories).BeginInit();
             SuspendLayout();
-            // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Location = new Point(49, 23);
-            label1.Name = "label1";
-            label1.Size = new Size(56, 15);
-            label1.TabIndex = 0;
-            label1.Text = "Tìm kiếm";
-            // 
-            // txtKeyword
-            // 
-            txtKeyword.Location = new Point(22, 79);
-            txtKeyword.Name = "txtKeyword";
-            txtKeyword.Size = new Size(100, 23);
-            txtKeyword.TabIndex = 1;
-            // 
-            // btnSearch
-            // 
-            btnSearch.Location = new Point(38, 149);
-            btnSearch.Name = "btnSearch";
-            btnSearch.Size = new Size(75, 23);
-            btnSearch.TabIndex = 2;
-            btnSearch.Text = "Tìm kiếm";
-            btnSearch.UseVisualStyleBackColor = true;
-            // 
-            // label2
-            // 
-            label2.AutoSize = true;
-            label2.Location = new Point(185, 23);
-            label2.Name = "label2";
-            label2.Size = new Size(38, 15);
-            label2.TabIndex = 3;
-            label2.Text = "Mã ID";
-            // 
-            // txtId
-            // 
-            txtId.Location = new Point(157, 83);
-            txtId.Name = "txtId";
-            txtId.ReadOnly = true;
-            txtId.Size = new Size(100, 23);
-            txtId.TabIndex = 6;
-            // 
-            // btnLoad
-            // 
-            btnLoad.Location = new Point(348, 19);
-            btnLoad.Name = "btnLoad";
-            btnLoad.Size = new Size(75, 23);
-            btnLoad.TabIndex = 7;
-            btnLoad.Text = "Tải dữ liệu";
-            btnLoad.UseVisualStyleBackColor = true;
-            // 
-            // btnAdd
-            // 
-            btnAdd.Location = new Point(348, 82);
-            btnAdd.Name = "btnAdd";
-            btnAdd.Size = new Size(75, 23);
-            btnAdd.TabIndex = 8;
-            btnAdd.Text = "Thêm";
-            btnAdd.UseVisualStyleBackColor = true;
-            // 
-            // btnUpdate
-            // 
-            btnUpdate.Location = new Point(348, 145);
-            btnUpdate.Name = "btnUpdate";
-            btnUpdate.Size = new Size(75, 23);
-            btnUpdate.TabIndex = 9;
-            btnUpdate.Text = "Sửa";
-            btnUpdate.UseVisualStyleBackColor = true;
-            // 
-            // btnDelete
-            // 
-            btnDelete.Location = new Point(348, 212);
-            btnDelete.Name = "btnDelete";
-            btnDelete.Size = new Size(75, 23);
-            btnDelete.TabIndex = 10;
-            btnDelete.Text = "Xóa";
-            btnDelete.UseVisualStyleBackColor = true;
-            // 
-            // dgvCategories
-            // 
-            dgvCategories.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dgvCategories.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvCategories.Location = new Point(38, 401);
-            dgvCategories.Name = "dgvCategories";
-            dgvCategories.ReadOnly = true;
-            dgvCategories.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvCategories.Size = new Size(1375, 150);
-            dgvCategories.TabIndex = 11;
-            // 
-            // txtCategoryName
-            // 
-            txtCategoryName.Location = new Point(157, 212);
-            txtCategoryName.Name = "txtCategoryName";
-            txtCategoryName.Size = new Size(100, 23);
-            txtCategoryName.TabIndex = 12;
-            // 
-            // txtDescription
-            // 
-            txtDescription.Location = new Point(157, 345);
-            txtDescription.Name = "txtDescription";
-            txtDescription.Size = new Size(100, 23);
-            txtDescription.TabIndex = 13;
-            // 
-            // label3
-            // 
-            label3.AutoSize = true;
-            label3.Location = new Point(166, 153);
-            label3.Name = "label3";
-            label3.Size = new Size(82, 15);
-            label3.TabIndex = 14;
-            label3.Text = "Tên danh mục";
-            // 
-            // label4
-            // 
-            label4.AutoSize = true;
-            label4.Location = new Point(185, 280);
-            label4.Name = "label4";
-            label4.Size = new Size(38, 15);
-            label4.TabIndex = 15;
-            label4.Text = "Mô tả";
-            // 
-            // FormCategoryManagement
-            // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
-            AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1472, 683);
-            Controls.Add(label4);
-            Controls.Add(label3);
-            Controls.Add(txtDescription);
-            Controls.Add(txtCategoryName);
-            Controls.Add(dgvCategories);
-            Controls.Add(btnDelete);
-            Controls.Add(btnUpdate);
-            Controls.Add(btnAdd);
-            Controls.Add(btnLoad);
-            Controls.Add(txtId);
-            Controls.Add(label2);
-            Controls.Add(btnSearch);
-            Controls.Add(txtKeyword);
-            Controls.Add(label1);
-            Name = "FormCategoryManagement";
-            Text = "FormCategoryManagement";
-            Load += FormCategoryManagement_Load;
-            ((System.ComponentModel.ISupportInitialize)dgvCategories).EndInit();
-            ResumeLayout(false);
-            PerformLayout();
+
+            root.Dock = DockStyle.Fill; root.Padding = new Padding(28, 20, 28, 22); root.BackColor = Color.FromArgb(245, 247, 250);
+            root.ColumnCount = 1; root.RowCount = 4;
+            root.RowStyles.Add(new RowStyle(SizeType.Absolute, 78)); root.RowStyles.Add(new RowStyle(SizeType.Absolute, 78));
+            root.RowStyles.Add(new RowStyle(SizeType.Absolute, 190)); root.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+
+            heading.Dock = DockStyle.Fill;
+            title.Text = "QUẢN LÝ NHÓM HÀNG"; title.Font = new Font("Segoe UI", 21, FontStyle.Bold);
+            title.ForeColor = Color.FromArgb(25, 50, 75); title.AutoSize = true; title.Location = new Point(0, 0);
+            subtitle.Text = "Danh mục hàng hóa · Thêm, cập nhật và tra cứu nhóm hàng";
+            subtitle.Font = new Font("Segoe UI", 9.5F); subtitle.ForeColor = Color.FromArgb(105, 119, 133);
+            subtitle.AutoSize = true; subtitle.Location = new Point(2, 43); heading.Controls.AddRange(new Control[] { title, subtitle });
+
+            searchCard.Dock = DockStyle.Fill; searchCard.BackColor = Color.White; searchCard.Padding = new Padding(16, 8, 16, 8);
+            searchLayout.Dock = DockStyle.Fill; searchLayout.ColumnCount = 4; searchLayout.RowCount = 2;
+            searchLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100)); searchLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 112));
+            searchLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 18)); searchLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 118));
+            searchLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 22)); searchLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+            label1.Text = "Tìm theo tên nhóm hàng"; label1.AutoSize = true; label1.Font = new Font("Segoe UI", 9, FontStyle.Bold);
+            label1.ForeColor = Color.FromArgb(69, 84, 99); label1.Anchor = AnchorStyles.Left;
+            txtKeyword.Dock = DockStyle.Fill; txtKeyword.Font = new Font("Segoe UI", 10); txtKeyword.PlaceholderText = "Nhập từ khóa...";
+            btnSearch.Text = "Tìm kiếm"; btnSearch.Dock = DockStyle.Fill; StyleButton(btnSearch, Color.FromArgb(37, 99, 235));
+            btnLoad.Text = "Tải lại dữ liệu"; btnLoad.Dock = DockStyle.Fill; StyleButton(btnLoad, Color.FromArgb(71, 85, 105));
+            searchLayout.Controls.Add(label1, 0, 0); searchLayout.SetColumnSpan(label1, 4);
+            searchLayout.Controls.Add(txtKeyword, 0, 1); searchLayout.Controls.Add(btnSearch, 1, 1); searchLayout.Controls.Add(btnLoad, 3, 1);
+            searchCard.Controls.Add(searchLayout);
+
+            editCard.Dock = DockStyle.Fill; editCard.BackColor = Color.White; editCard.Padding = new Padding(16, 8, 16, 8);
+            editLayout.Dock = DockStyle.Fill; editLayout.ColumnCount = 2; editLayout.RowCount = 2;
+            editLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 62)); editLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 38));
+            editLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 27)); editLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+            var formTitle = new Label { Text = "Thông tin nhóm hàng", AutoSize = true, Font = new Font("Segoe UI", 11, FontStyle.Bold), ForeColor = Color.FromArgb(25, 50, 75), Anchor = AnchorStyles.Left };
+            fields.Dock = DockStyle.Fill; fields.ColumnCount = 2; fields.RowCount = 3;
+            fields.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 150)); fields.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+            for (int i = 0; i < 3; i++) fields.RowStyles.Add(new RowStyle(SizeType.Percent, 33.33F));
+            ConfigureField(label2, "Mã nhóm hàng"); ConfigureField(label3, "Tên nhóm hàng"); ConfigureField(label4, "Mô tả");
+            txtId.ReadOnly = true; txtId.BackColor = Color.FromArgb(244, 246, 248);
+            foreach (var box in new[] { txtId, txtCategoryName, txtDescription })
+            {
+                box.Dock = DockStyle.Fill; box.Font = new Font("Segoe UI", 9.5F); box.Margin = new Padding(0, 4, 8, 4);
+            }
+            fields.Controls.Add(label2, 0, 0); fields.Controls.Add(txtId, 1, 0);
+            fields.Controls.Add(label3, 0, 1); fields.Controls.Add(txtCategoryName, 1, 1);
+            fields.Controls.Add(label4, 0, 2); fields.Controls.Add(txtDescription, 1, 2);
+            actions.Dock = DockStyle.Fill; actions.Padding = new Padding(14, 8, 0, 0); actions.WrapContents = true;
+            actions.FlowDirection = FlowDirection.LeftToRight;
+            btnAdd.Text = "Thêm mới"; btnUpdate.Text = "Sửa"; btnDelete.Text = "Xóa";
+            foreach (var button in new[] { btnAdd, btnUpdate, btnDelete })
+            {
+                button.Size = new Size(105, 36); button.Margin = new Padding(0, 0, 8, 8);
+            }
+            StyleButton(btnAdd, Color.FromArgb(22, 163, 74)); StyleButton(btnUpdate, Color.FromArgb(37, 99, 235));
+            StyleButton(btnDelete, Color.FromArgb(220, 53, 69)); actions.Controls.AddRange(new Control[] { btnAdd, btnUpdate, btnDelete });
+            editLayout.Controls.Add(formTitle, 0, 0); editLayout.SetColumnSpan(formTitle, 2);
+            editLayout.Controls.Add(fields, 0, 1); editLayout.Controls.Add(actions, 1, 1); editCard.Controls.Add(editLayout);
+
+            listCard.Dock = DockStyle.Fill; listCard.BackColor = Color.White; listCard.Padding = new Padding(16, 8, 16, 12);
+            listLayout.Dock = DockStyle.Fill; listLayout.ColumnCount = 1; listLayout.RowCount = 2;
+            listLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 28)); listLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+            listTitle.Text = "Danh sách nhóm hàng"; listTitle.AutoSize = true; listTitle.Font = new Font("Segoe UI", 11, FontStyle.Bold);
+            listTitle.ForeColor = Color.FromArgb(25, 50, 75); listTitle.Anchor = AnchorStyles.Left;
+            dgvCategories.Dock = DockStyle.Fill; dgvCategories.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvCategories.ReadOnly = true; dgvCategories.AllowUserToAddRows = false; dgvCategories.AllowUserToDeleteRows = false;
+            dgvCategories.MultiSelect = false; dgvCategories.SelectionMode = DataGridViewSelectionMode.FullRowSelect; dgvCategories.RowHeadersVisible = false;
+            dgvCategories.BackgroundColor = Color.White; dgvCategories.BorderStyle = BorderStyle.None; dgvCategories.GridColor = Color.FromArgb(232, 237, 242);
+            dgvCategories.EnableHeadersVisualStyles = false; dgvCategories.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(239, 244, 249);
+            dgvCategories.ColumnHeadersDefaultCellStyle.ForeColor = Color.FromArgb(50, 67, 84); dgvCategories.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9, FontStyle.Bold);
+            dgvCategories.ColumnHeadersHeight = 38; dgvCategories.DefaultCellStyle.Font = new Font("Segoe UI", 9.5F);
+            dgvCategories.DefaultCellStyle.SelectionBackColor = Color.FromArgb(219, 234, 254); dgvCategories.DefaultCellStyle.SelectionForeColor = Color.FromArgb(25, 50, 75);
+            dgvCategories.RowTemplate.Height = 34;
+            listLayout.Controls.Add(listTitle, 0, 0); listLayout.Controls.Add(dgvCategories, 0, 1); listCard.Controls.Add(listLayout);
+
+            root.Controls.Add(heading, 0, 0); root.Controls.Add(searchCard, 0, 1); root.Controls.Add(editCard, 0, 2); root.Controls.Add(listCard, 0, 3);
+            Controls.Add(root); ClientSize = new Size(1040, 700); MinimumSize = new Size(820, 600);
+            StartPosition = FormStartPosition.CenterScreen; BackColor = Color.FromArgb(245, 247, 250);
+            Name = "FormCategoryManagement"; Text = "Quản lý nhóm hàng - MiniSupermarket"; Font = new Font("Segoe UI", 9F);
+            ((System.ComponentModel.ISupportInitialize)dgvCategories).EndInit(); ResumeLayout(false);
         }
 
-        #endregion
+        private static void ConfigureField(Label label, string text)
+        {
+            label.Text = text; label.AutoSize = true; label.Anchor = AnchorStyles.Left;
+            label.Font = new Font("Segoe UI", 9, FontStyle.Bold); label.ForeColor = Color.FromArgb(69, 84, 99);
+            label.Margin = new Padding(0, 8, 0, 0);
+        }
 
-        private Label label1;
-        private TextBox txtKeyword;
-        private Button btnSearch;
-        private Label label2;
-        private TextBox txtId;
-        private Button btnLoad;
-        private Button btnAdd;
-        private Button btnUpdate;
-        private Button btnDelete;
+        private static void StyleButton(Button button, Color backColor, Color? foreColor = null)
+        {
+            button.FlatStyle = FlatStyle.Flat; button.FlatAppearance.BorderSize = 0; button.BackColor = backColor;
+            button.ForeColor = foreColor ?? Color.White; button.Font = new Font("Segoe UI", 9, FontStyle.Bold); button.Cursor = Cursors.Hand;
+        }
+
+        private Label label1, label2, label3, label4;
+        private TextBox txtKeyword, txtId, txtCategoryName, txtDescription;
+        private Button btnSearch, btnLoad, btnAdd, btnUpdate, btnDelete;
         private DataGridView dgvCategories;
-        private TextBox txtCategoryName;
-        private TextBox txtDescription;
-        private Label label3;
-        private Label label4;
     }
 }
