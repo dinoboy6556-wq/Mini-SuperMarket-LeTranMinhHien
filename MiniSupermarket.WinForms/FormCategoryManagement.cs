@@ -8,10 +8,7 @@ namespace MiniSupermarket.WinForms
 
 
         // Khởi tạo HttpClient tĩnh kết nối trực tiếp đến Web API (Đảm bảo số Port https://localhost:7123 khớp với API của bạn)
-        private static readonly HttpClient _client = new HttpClient
-        {
-            BaseAddress = new Uri("https://localhost:7075/api/")
-        };
+        private static HttpClient GetAuthenticatedClient() => ApiClientService.CreateAuthenticatedClient();
 
         public FormCategoryManagement()
         {
@@ -30,7 +27,7 @@ namespace MiniSupermarket.WinForms
 
 
         // Sự kiện Form vừa bật lên: Tự động tải dữ liệu từ API lên bảng
-        private async void FormCategoryManagement_Load(object sender, EventArgs e)
+        private async void FormCategoryManagement_Load(object? sender, EventArgs e)
         {
             await LoadDataAsync();
         }
@@ -41,7 +38,8 @@ namespace MiniSupermarket.WinForms
             try
             {
                 // Gửi request GET tới endpoint "categories", tự động giải tuần tự hóa chuỗi JSON thành List<CategoryDto>
-                var categories = await _client.GetFromJsonAsync<List<CategoryDto>>("categories");
+                using var client = GetAuthenticatedClient();
+                var categories = await client.GetFromJsonAsync<List<CategoryDto>>("categories");
                 dgvCategories.DataSource = categories; // Gán nguồn dữ liệu cho bảng hiển thị
             }
             catch (Exception ex)
@@ -51,13 +49,13 @@ namespace MiniSupermarket.WinForms
         }
 
         // Nút Tải lại dữ liệu (Refresh)
-        private async void btnLoad_Click(object sender, EventArgs e)
+        private async void btnLoad_Click(object? sender, EventArgs e)
         {
             await LoadDataAsync();
         }
 
         // Sự kiện khi click vào một dòng trên DataGridView: Đưa dữ liệu lên các ô nhập (TextBox) để chuẩn bị Sửa/Xóa
-        private void dgvCategories_CellClick(object sender, DataGridViewCellEventArgs e)
+        private void dgvCategories_CellClick(object? sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex >= 0)
             {
@@ -69,7 +67,7 @@ namespace MiniSupermarket.WinForms
         }
 
         // Nút THÊM MỚI (CREATE): Gửi dữ liệu POST lên Web API
-        private async void btnAdd_Click(object sender, EventArgs e)
+        private async void btnAdd_Click(object? sender, EventArgs e)
         {
             var newCat = new
             {
@@ -77,7 +75,8 @@ namespace MiniSupermarket.WinForms
                 Description = txtDescription.Text
             };
             // Gửi request POST kèm theo đối tượng dạng JSON
-            var response = await _client.PostAsJsonAsync("categories", newCat);
+            using var client = GetAuthenticatedClient();
+            var response = await client.PostAsJsonAsync("categories", newCat);
             if (response.IsSuccessStatusCode)
             {
                 MessageBox.Show("Thêm mới thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -91,7 +90,7 @@ namespace MiniSupermarket.WinForms
         }
 
         // Nút CẬP NHẬT (UPDATE): Gửi dữ liệu PUT lên Web API theo ID
-        private async void btnUpdate_Click(object sender, EventArgs e)
+        private async void btnUpdate_Click(object? sender, EventArgs e)
         {
             if (string.IsNullOrEmpty(txtId.Text))
             {
@@ -106,7 +105,8 @@ namespace MiniSupermarket.WinForms
                 Description = txtDescription.Text
             };
             // Gửi request PUT kèm ID trên đường dẫn URI
-            var response = await _client.PutAsJsonAsync($"categories/{id}", updateCat);
+            using var client = GetAuthenticatedClient();
+            var response = await client.PutAsJsonAsync($"categories/{id}", updateCat);
             if (response.IsSuccessStatusCode)
             {
                 MessageBox.Show("Cập nhật thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -120,7 +120,7 @@ namespace MiniSupermarket.WinForms
         }
 
         // Nút XÓA (DELETE): Gửi request DELETE lên Web API theo ID
-        private async void btnDelete_Click(object sender, EventArgs e)
+        private async void btnDelete_Click(object? sender, EventArgs e)
         {
             if (string.IsNullOrEmpty(txtId.Text))
             {
@@ -131,7 +131,8 @@ namespace MiniSupermarket.WinForms
             var confirm = MessageBox.Show($"Bạn có chắc muốn xóa nhóm hàng ID = {id}?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
             if (confirm == DialogResult.Yes)
             {
-                var response = await _client.DeleteAsync($"categories/{id}");
+                using var client = GetAuthenticatedClient();
+                var response = await client.DeleteAsync($"categories/{id}");
                 if (response.IsSuccessStatusCode)
                 {
                     MessageBox.Show("Xóa thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -146,7 +147,7 @@ namespace MiniSupermarket.WinForms
         }
 
         // Nút TÌM KIẾM (SEARCH): Gọi API lọc danh mục theo từ khóa Query String
-        private async void btnSearch_Click(object sender, EventArgs e)
+        private async void btnSearch_Click(object? sender, EventArgs e)
         {
             string keyword = txtKeyword.Text.Trim();
             if (string.IsNullOrEmpty(keyword))
@@ -157,7 +158,8 @@ namespace MiniSupermarket.WinForms
             try
             {
                 // Gọi API dạng: GET /api/categories/search?keyword=abc
-                var result = await _client.GetFromJsonAsync<List<CategoryDto>>($"categories/search?keyword={keyword}");
+                using var client = GetAuthenticatedClient();
+                var result = await client.GetFromJsonAsync<List<CategoryDto>>($"categories/search?keyword={Uri.EscapeDataString(keyword)}");
                 dgvCategories.DataSource = result;
             }
             catch (Exception)

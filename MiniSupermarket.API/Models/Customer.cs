@@ -7,15 +7,21 @@
         public int CustomerId { get; set; }
 
         // Họ và tên khách hàng (Bắt buộc)
+        [System.ComponentModel.DataAnnotations.Required(ErrorMessage = "Họ và tên khách hàng không được để trống!")]
+        [System.ComponentModel.DataAnnotations.StringLength(100, MinimumLength = 2, ErrorMessage = "Tên khách hàng phải từ 2 đến 100 ký tự!")]
         public string CustomerName { get; set; } = string.Empty;
 
         // Số điện thoại liên hệ / tra cứu tích điểm (Bắt buộc)
+        [System.ComponentModel.DataAnnotations.Required(ErrorMessage = "Số điện thoại không được để trống!")]
+        [System.ComponentModel.DataAnnotations.RegularExpression(@"^0\d{9}$", ErrorMessage = "Số điện thoại phải gồm 10 chữ số và bắt đầu bằng số 0!")]
         public string PhoneNumber { get; set; } = string.Empty;
 
         // Địa chỉ khách hàng (Có thể để trống)
+        [System.ComponentModel.DataAnnotations.StringLength(250, ErrorMessage = "Địa chỉ không được vượt quá 250 ký tự!")]
         public string? Address { get; set; }
 
         // Điểm tích lũy thành viên (Mặc định là 0)
+        [System.ComponentModel.DataAnnotations.Range(0, 1000000, ErrorMessage = "Điểm tích lũy phải là số nguyên không âm!")]
         public int RewardPoints { get; set; } = 0;
 
         // Hạng thẻ thành viên (Chuẩn, Bạc, Vàng, Bạch Kim)
