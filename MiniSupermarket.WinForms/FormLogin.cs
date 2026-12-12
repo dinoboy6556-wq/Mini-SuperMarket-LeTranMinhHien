@@ -5,9 +5,6 @@ public sealed class FormLogin : Form
     private readonly TextBox txtUser = new();
     private readonly TextBox txtPass = new();
     private readonly Button btnLogin = new();
-    private FormCustomerManagement? _customerForm;
-    private FormCategoryManagement? _categoryForm;
-    private bool _closingManagementForms;
 
     public FormLogin()
     {
@@ -16,31 +13,11 @@ public sealed class FormLogin : Form
         AcceptButton = btnLogin;
     }
 
-    private void ShowManagementForms()
+    private void ShowDashboard()
     {
-        var area = Screen.FromControl(this).WorkingArea;
-        _customerForm = new FormCustomerManagement { StartPosition = FormStartPosition.Manual };
-        _categoryForm = new FormCategoryManagement { StartPosition = FormStartPosition.Manual };
-
-        _categoryForm.Location = new Point(area.Left + 20, area.Top + 35);
-        _customerForm.Location = new Point(
-            Math.Max(area.Left + 20, area.Right - _customerForm.Width - 20), area.Top + 75);
-
-        _customerForm.FormClosed += ManagementForm_FormClosed;
-        _categoryForm.FormClosed += ManagementForm_FormClosed;
         Hide();
-        _customerForm.Show();
-        _categoryForm.Show();
-    }
-
-    private void ManagementForm_FormClosed(object? sender, FormClosedEventArgs e)
-    {
-        if (_closingManagementForms) return;
-        _closingManagementForms = true;
-
-        if (_customerForm is { IsDisposed: false }) _customerForm.Close();
-        if (_categoryForm is { IsDisposed: false }) _categoryForm.Close();
-
+        using var dashboard = new FormDashboard();
+        dashboard.ShowDialog();
         SessionManager.Clear();
         Close();
     }
@@ -139,7 +116,7 @@ public sealed class FormLogin : Form
             MessageBox.Show($"Đăng nhập thành công với quyền {SessionManager.CurrentRole}.", "Thông báo",
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-            ShowManagementForms();
+            ShowDashboard();
         }
         catch (HttpRequestException ex)
         {

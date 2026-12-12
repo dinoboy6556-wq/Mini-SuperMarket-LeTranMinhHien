@@ -34,7 +34,7 @@ Dự án được tổ chức theo mô hình phân tầng chuẩn mực gồm 2 
 * API cấp JWT tại `POST /api/auth/login`; tài khoản mẫu là `admin` hoặc `cashier`, mật khẩu `123456`.
 * API nhóm hàng và khách hàng yêu cầu Bearer token. Admin và Cashier có thể thao tác khách hàng; chỉ Admin được xóa.
 * Dữ liệu khách hàng được kiểm tra bằng Data Annotations trước khi xử lý.
-* WinForms mở màn hình đăng nhập trước, lưu token trong `SessionManager`, rồi gửi token khi gọi API. Với vai trò Cashier, nút xóa khách hàng bị khóa.
+* WinForms mở màn hình đăng nhập trước, sau đó hiển thị trang chính để chọn quản lý nhóm hàng hoặc khách hàng. Token được lưu trong `SessionManager` và gửi khi gọi API. Với vai trò Cashier, nút xóa khách hàng bị khóa.
 * Swagger có nút Authorize để kiểm thử các trường hợp chưa đăng nhập, sai quyền và dữ liệu không hợp lệ.
 
 ---
@@ -55,6 +55,7 @@ Mini-SuperMarket-hotensinhvien/
 │
 ├── MiniSupermarket.WinForms/           # Dự án Frontend Windows Forms
 │   ├── FormLogin.cs                    # Đăng nhập và mở màn hình quản lý
+│   ├── FormDashboard.cs                # Trang chọn phân hệ nhóm hàng hoặc khách hàng
 │   ├── SessionManager.cs               # Lưu JWT, vai trò và hỗ trợ gọi API có token
 │   ├── FormCategoryManagement.cs       # Giao diện Quản lý Nhóm hàng (CRUD & Search)
 │   └── FormCustomerManagement.cs       # Giao diện Quản lý Khách hàng (CRUD & Search)
