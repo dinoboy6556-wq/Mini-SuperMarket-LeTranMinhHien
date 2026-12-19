@@ -102,7 +102,7 @@ namespace MiniSupermarket.WinForms
             root.Controls.Add(heading, 0, 0); root.Controls.Add(searchCard, 0, 1); root.Controls.Add(editCard, 0, 2); root.Controls.Add(listCard, 0, 3);
             Controls.Add(root); ClientSize = new Size(1040, 700); MinimumSize = new Size(820, 600);
             StartPosition = FormStartPosition.CenterScreen; BackColor = Color.FromArgb(245, 247, 250);
-            Name = "FormCategoryManagement"; Text = "Quản lý nhóm hàng - MiniSupermarket"; Font = new Font("Segoe UI", 9F);
+            Name = "FormCategoryManagement"; Text = "Quản lý nhóm hàng - Nutri Mart"; Font = new Font("Segoe UI", 9F);
             ((System.ComponentModel.ISupportInitialize)dgvCategories).EndInit(); ResumeLayout(false);
         }
 

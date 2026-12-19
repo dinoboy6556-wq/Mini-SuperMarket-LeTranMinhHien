@@ -178,7 +178,7 @@ namespace MiniSupermarket.WinForms
             this.Controls.Add(this.lblKeyword);
             this.Name = "FormCustomerManagement";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Quản lý Khách hàng - MiniSupermarket";
+            this.Text = "Quản lý Khách hàng - Nutri Mart";
             this.Load += new System.EventHandler(this.FormCustomerManagement_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dgvCustomers)).EndInit();
             this.ResumeLayout(false);

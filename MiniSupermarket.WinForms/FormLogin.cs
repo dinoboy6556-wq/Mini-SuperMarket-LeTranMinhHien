@@ -31,7 +31,7 @@ public sealed class FormLogin : Form
         var lblPass = new Label();
 
         SuspendLayout();
-        Text = "Đăng nhập - MiniSupermarket";
+        Text = "Đăng nhập - Nutri Mart";
         StartPosition = FormStartPosition.CenterScreen;
         ClientSize = new Size(440, 340);
         FormBorderStyle = FormBorderStyle.FixedDialog;
@@ -51,7 +51,7 @@ public sealed class FormLogin : Form
         layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 42));
         layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
 
-        title.Text = "MINI SUPERMARKET";
+        title.Text = "NUTRI MART";
         title.Font = new Font("Segoe UI", 19F, FontStyle.Bold);
         title.ForeColor = Color.FromArgb(25, 50, 75);
         title.Dock = DockStyle.Fill;

@@ -17,7 +17,7 @@ public sealed class FormDashboard : Form
         var cards = new TableLayoutPanel();
 
         SuspendLayout();
-        Text = "Trang chính - MiniSupermarket";
+        Text = "Trang chính - Nutri Mart";
         StartPosition = FormStartPosition.CenterScreen;
         MinimumSize = new Size(760, 520);
         ClientSize = new Size(920, 600);
@@ -37,7 +37,7 @@ public sealed class FormDashboard : Form
         heading.RowCount = 1;
         heading.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
         heading.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
-        title.Text = "MINI SUPERMARKET";
+        title.Text = "NUTRI MART";
         title.Font = new Font("Segoe UI", 21F, FontStyle.Bold);
         title.ForeColor = Color.FromArgb(25, 50, 75);
         title.Dock = DockStyle.Fill;
