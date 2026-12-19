@@ -16,10 +16,16 @@ public sealed class FormLogin : Form
     private void ShowDashboard()
     {
         Hide();
-        using var dashboard = new FormDashboard();
-        dashboard.ShowDialog();
+        using var dashboard = new FormMainShell();
+        var result = dashboard.ShowDialog();
         SessionManager.Clear();
-        Close();
+        if (result == DialogResult.Retry)
+        {
+            txtUser.Clear();
+            txtPass.Clear();
+            Show();
+        }
+        else Close();
     }
 
     private void InitializeComponent()

@@ -12,7 +12,7 @@ namespace MiniSupermarket.API.Migrations;
 public partial class InitialNutriMart : Migration
 {
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
-        => SupermarketDbContextModelSnapshot.BuildSnapshot(modelBuilder);
+        => InitialNutriMartModel.BuildSnapshot(modelBuilder);
 
     protected override void Up(MigrationBuilder migrationBuilder)
     {

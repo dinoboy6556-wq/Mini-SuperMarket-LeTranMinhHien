@@ -1,68 +1,39 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using MiniSupermarket.API.Data;
+using MiniSupermarket.API.Models;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
 
-namespace MiniSupermarket.API.Controllers
+namespace MiniSupermarket.API.Controllers;
+
+[Route("api/[controller]")]
+[ApiController]
+public class AuthController(SupermarketDbContext db, IConfiguration configuration) : ControllerBase
 {
-    [Route("api/[controller]")] // Định tuyến cơ sở: /api/auth
-    [ApiController]
-    public class AuthController : ControllerBase
+    [HttpPost("login")]
+    public async Task<IActionResult> Login(LoginRequestDto request)
     {
-        private readonly IConfiguration _configuration;
+        var user = await db.Users.AsNoTracking().SingleOrDefaultAsync(u => u.Username == request.Username.Trim());
+        if (user is null || !user.IsActive || string.IsNullOrEmpty(request.Password) ||
+            new PasswordHasher<StaffUser>().VerifyHashedPassword(user, user.PasswordHash, request.Password) == PasswordVerificationResult.Failed)
+            return Unauthorized(new { message = "Sai tài khoản, mật khẩu hoặc tài khoản đã bị khóa." });
 
-        public AuthController(IConfiguration configuration)
-        {
-            _configuration = configuration;
-        }
-
-        // Endpoint Đăng nhập: POST /api/auth/login
-        [HttpPost("login")]
-        public IActionResult Login([FromBody] LoginRequestDto request)
-        {
-            // Kiểm tra tài khoản mẫu (Trong thực tế sẽ truy vấn qua EF Core / SQL Server)
-            if (request.Username == "admin" && request.Password == "123456")
-            {
-                var token = GenerateJwtToken(request.Username, "Admin");
-                return Ok(new { success = true, token = token, role = "Admin" });
-            }
-            else if (request.Username == "cashier" && request.Password == "123456")
-            {
-                var token = GenerateJwtToken(request.Username, "Cashier");
-                return Ok(new { success = true, token = token, role = "Cashier" });
-            }
-
-            // Trả về mã 401 nếu sai thông tin đăng nhập
-            return Unauthorized(new { success = false, message = "Sai tài khoản hoặc mật khẩu!" });
-        }
-
-        // Hàm phụ trợ: Sinh chuỗi JWT Token có chữ ký bảo mật HS256
-        private string GenerateJwtToken(string username, string role)
-        {
-            var tokenHandler = new JwtSecurityTokenHandler();
-            // Lấy khóa bí mật từ appsettings.json (hoặc dùng khóa mặc định nếu chưa cấu hình)
-            var key = Encoding.ASCII.GetBytes(_configuration["JwtSettings:Secret"] ?? "SupermarketSecretKeyDoAnMonHoc2026SecureString!!");
-
-            var tokenDescriptor = new SecurityTokenDescriptor
-            {
-                Subject = new ClaimsIdentity(new[] {
-                    new Claim(ClaimTypes.Name, username),
-                    new Claim(ClaimTypes.Role, role)
-                }),
-                Expires = DateTime.UtcNow.AddHours(2), // Thời hạn sống của token là 2 tiếng
-                SigningCredentials = new SigningCredentials(new SymmetricSecurityKey(key), SecurityAlgorithms.HmacSha256Signature)
-            };
-
-            var token = tokenHandler.CreateToken(tokenDescriptor);
-            return tokenHandler.WriteToken(token);
-        }
+        var key = Encoding.UTF8.GetBytes(configuration["JwtSettings:Secret"]!);
+        var claims = new[] { new Claim(ClaimTypes.Name, user.Username), new Claim(ClaimTypes.Role, user.Role),
+            new Claim("ver", user.TokenVersion.ToString()) };
+        var token = new JwtSecurityToken(claims: claims, expires: DateTime.UtcNow.AddHours(2),
+            signingCredentials: new SigningCredentials(new SymmetricSecurityKey(key), SecurityAlgorithms.HmacSha256));
+        return Ok(new { token = new JwtSecurityTokenHandler().WriteToken(token), role = user.Role,
+            username = user.Username, fullName = user.FullName });
     }
+}
 
-    // Lớp DTO hứng dữ liệu đăng nhập từ Client gửi lên
-    public class LoginRequestDto
-    {
-        public string Username { get; set; } = string.Empty;
-        public string Password { get; set; } = string.Empty;
-    }
+public class LoginRequestDto
+{
+    public string Username { get; set; } = "";
+    public string Password { get; set; } = "";
 }

@@ -19,11 +19,11 @@ public class Product
     public string ProductName { get; set; } = string.Empty;
 
     [Column(TypeName = "decimal(18,2)")]
-    [Range(typeof(decimal), "0.01", "9999999999999999.99")]
+    [Range(typeof(decimal), "0.01", "9999999999999999.99", ParseLimitsInInvariantCulture = true, ConvertValueInInvariantCulture = true)]
     public decimal Price { get; set; }
 
     [Column(TypeName = "decimal(18,2)")]
-    [Range(typeof(decimal), "0", "9999999999999999.99")]
+    [Range(typeof(decimal), "0", "9999999999999999.99", ParseLimitsInInvariantCulture = true, ConvertValueInInvariantCulture = true)]
     public decimal CostPrice { get; set; }
 
     [Range(0, int.MaxValue)]

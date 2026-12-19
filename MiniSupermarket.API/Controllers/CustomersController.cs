@@ -84,6 +84,9 @@ public class CustomersController(SupermarketDbContext context) : ControllerBase
         if (customer is null)
             return NotFound(new { message = "Không tìm thấy khách hàng cần xóa." });
 
+        if (await context.Orders.AnyAsync(order => order.CustomerId == id, cancellationToken))
+            return Conflict(new { message = "Khách hàng đã có hóa đơn, không thể xóa." });
+
         context.Customers.Remove(customer);
         await context.SaveChangesAsync(cancellationToken);
         return NoContent();

@@ -8,7 +8,7 @@ namespace MiniSupermarket.API.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]
-[Authorize(Roles = "Admin,Cashier")]
+[Authorize(Roles = "Admin,Warehouse")]
 public class ProductsController(SupermarketDbContext context) : ControllerBase
 {
     [HttpGet]
@@ -55,7 +55,6 @@ public class ProductsController(SupermarketDbContext context) : ControllerBase
     }
 
     [HttpPost]
-    [Authorize(Roles = "Admin")]
     public async Task<ActionResult<Product>> Create([FromBody] Product newProduct, CancellationToken cancellationToken)
     {
         if (!await context.Categories.AnyAsync(category => category.CategoryId == newProduct.CategoryId, cancellationToken))
@@ -70,7 +69,6 @@ public class ProductsController(SupermarketDbContext context) : ControllerBase
     }
 
     [HttpPut("{id:int}")]
-    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Update(int id, [FromBody] Product updatedProduct, CancellationToken cancellationToken)
     {
         var product = await context.Products.FindAsync(new object?[] { id }, cancellationToken);
@@ -97,12 +95,14 @@ public class ProductsController(SupermarketDbContext context) : ControllerBase
     }
 
     [HttpDelete("{id:int}")]
-    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Delete(int id, CancellationToken cancellationToken)
     {
         var product = await context.Products.FindAsync(new object?[] { id }, cancellationToken);
         if (product is null)
             return NotFound(new { message = "Không tìm thấy sản phẩm cần xóa." });
+
+        if (await context.OrderDetails.AnyAsync(detail => detail.ProductId == id, cancellationToken))
+            return Conflict(new { message = "Sản phẩm đã xuất hiện trong hóa đơn, không thể xóa." });
 
         context.Products.Remove(product);
         await context.SaveChangesAsync(cancellationToken);

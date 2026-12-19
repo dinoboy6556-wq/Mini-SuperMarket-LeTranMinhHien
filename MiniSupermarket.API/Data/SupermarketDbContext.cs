@@ -9,10 +9,26 @@ public sealed class SupermarketDbContext(DbContextOptions<SupermarketDbContext> 
     public DbSet<Category> Categories => Set<Category>();
     public DbSet<Product> Products => Set<Product>();
     public DbSet<Customer> Customers => Set<Customer>();
+    public DbSet<StaffUser> Users => Set<StaffUser>();
+    public DbSet<SaleOrder> Orders => Set<SaleOrder>();
+    public DbSet<OrderDetail> OrderDetails => Set<OrderDetail>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
+
+        modelBuilder.Entity<StaffUser>().ToTable("Users");
+        modelBuilder.Entity<StaffUser>().HasIndex(user => user.Username).IsUnique();
+        modelBuilder.Entity<SaleOrder>().ToTable("Orders");
+        modelBuilder.Entity<SaleOrder>().Property(order => order.Total).HasPrecision(18, 2);
+        modelBuilder.Entity<SaleOrder>().HasMany(order => order.Details).WithOne(detail => detail.SaleOrder)
+            .HasForeignKey(detail => detail.SaleOrderId).OnDelete(DeleteBehavior.Cascade);
+        modelBuilder.Entity<OrderDetail>().ToTable("OrderDetails");
+        modelBuilder.Entity<OrderDetail>().Property(detail => detail.UnitPrice).HasPrecision(18, 2);
+        modelBuilder.Entity<OrderDetail>().HasOne<Product>().WithMany().HasForeignKey(detail => detail.ProductId)
+            .OnDelete(DeleteBehavior.Restrict);
+        modelBuilder.Entity<SaleOrder>().HasOne<Customer>().WithMany().HasForeignKey(order => order.CustomerId)
+            .OnDelete(DeleteBehavior.Restrict);
 
         modelBuilder.Entity<Category>()
             .HasMany(category => category.Products)

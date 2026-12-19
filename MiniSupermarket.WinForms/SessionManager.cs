@@ -9,17 +9,23 @@ public static class SessionManager
 {
     public static string JwtToken { get; private set; } = string.Empty;
     public static string CurrentRole { get; private set; } = string.Empty;
+    public static string CurrentUsername { get; private set; } = string.Empty;
+    public static string CurrentFullName { get; private set; } = string.Empty;
 
-    internal static void SetSession(string token, string role)
+    internal static void SetSession(string token, string role, string username, string fullName)
     {
         JwtToken = token;
         CurrentRole = role;
+        CurrentUsername = username;
+        CurrentFullName = fullName;
     }
 
     public static void Clear()
     {
         JwtToken = string.Empty;
         CurrentRole = string.Empty;
+        CurrentUsername = string.Empty;
+        CurrentFullName = string.Empty;
     }
 }
 
@@ -48,7 +54,8 @@ public static class ApiClientService
         if (string.IsNullOrWhiteSpace(token) || string.IsNullOrWhiteSpace(role))
             return false;
 
-        SessionManager.SetSession(token, role);
+        SessionManager.SetSession(token, role, document.RootElement.GetProperty("username").GetString() ?? username,
+            document.RootElement.GetProperty("fullName").GetString() ?? username);
         return true;
     }
 
