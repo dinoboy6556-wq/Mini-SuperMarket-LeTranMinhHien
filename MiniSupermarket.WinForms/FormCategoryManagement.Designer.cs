@@ -28,17 +28,17 @@ namespace MiniSupermarket.WinForms
             ((System.ComponentModel.ISupportInitialize)dgvCategories).BeginInit();
             SuspendLayout();
 
-            root.Dock = DockStyle.Fill; root.Padding = new Padding(28, 20, 28, 22); root.BackColor = Color.FromArgb(245, 247, 250);
+            root.Dock = DockStyle.Fill; root.Padding = new Padding(8, 8, 8, 8); root.BackColor = WorkspaceUi.Canvas;
             root.ColumnCount = 1; root.RowCount = 4;
-            root.RowStyles.Add(new RowStyle(SizeType.Absolute, 78)); root.RowStyles.Add(new RowStyle(SizeType.Absolute, 78));
+            root.RowStyles.Add(new RowStyle(SizeType.Absolute, 64)); root.RowStyles.Add(new RowStyle(SizeType.Absolute, 78));
             root.RowStyles.Add(new RowStyle(SizeType.Absolute, 190)); root.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
 
             heading.Dock = DockStyle.Fill;
-            title.Text = "QUẢN LÝ NHÓM HÀNG"; title.Font = new Font("Segoe UI", 21, FontStyle.Bold);
-            title.ForeColor = Color.FromArgb(25, 50, 75); title.AutoSize = true; title.Location = new Point(0, 0);
-            subtitle.Text = "Danh mục hàng hóa · Thêm, cập nhật và tra cứu nhóm hàng";
-            subtitle.Font = new Font("Segoe UI", 9.5F); subtitle.ForeColor = Color.FromArgb(105, 119, 133);
-            subtitle.AutoSize = true; subtitle.Location = new Point(2, 43); heading.Controls.AddRange(new Control[] { title, subtitle });
+            title.Text = "Danh mục hàng hóa"; title.Font = new Font("Segoe UI", 15, FontStyle.Bold);
+            title.ForeColor = WorkspaceUi.Forest; title.AutoSize = true; title.Location = new Point(2, 0);
+            subtitle.Text = "Thêm, cập nhật và tra cứu nhóm hàng";
+            subtitle.Font = new Font("Segoe UI", 9.5F); subtitle.ForeColor = WorkspaceUi.Muted;
+            subtitle.AutoSize = true; subtitle.Location = new Point(3, 32); heading.Controls.AddRange(new Control[] { title, subtitle });
 
             searchCard.Dock = DockStyle.Fill; searchCard.BackColor = Color.White; searchCard.Padding = new Padding(16, 8, 16, 8);
             searchLayout.Dock = DockStyle.Fill; searchLayout.ColumnCount = 4; searchLayout.RowCount = 2;
@@ -48,8 +48,8 @@ namespace MiniSupermarket.WinForms
             label1.Text = "Tìm theo tên nhóm hàng"; label1.AutoSize = true; label1.Font = new Font("Segoe UI", 9, FontStyle.Bold);
             label1.ForeColor = Color.FromArgb(69, 84, 99); label1.Anchor = AnchorStyles.Left;
             txtKeyword.Dock = DockStyle.Fill; txtKeyword.Font = new Font("Segoe UI", 10); txtKeyword.PlaceholderText = "Nhập từ khóa...";
-            btnSearch.Text = "Tìm kiếm"; btnSearch.Dock = DockStyle.Fill; StyleButton(btnSearch, Color.FromArgb(37, 99, 235));
-            btnLoad.Text = "Tải lại dữ liệu"; btnLoad.Dock = DockStyle.Fill; StyleButton(btnLoad, Color.FromArgb(71, 85, 105));
+            btnSearch.Text = "Tìm kiếm"; btnSearch.Dock = DockStyle.Fill; WorkspaceUi.StyleButton(btnSearch);
+            btnLoad.Text = "Tải lại dữ liệu"; btnLoad.Dock = DockStyle.Fill; WorkspaceUi.StyleButton(btnLoad);
             searchLayout.Controls.Add(label1, 0, 0); searchLayout.SetColumnSpan(label1, 4);
             searchLayout.Controls.Add(txtKeyword, 0, 1); searchLayout.Controls.Add(btnSearch, 1, 1); searchLayout.Controls.Add(btnLoad, 3, 1);
             searchCard.Controls.Add(searchLayout);
@@ -78,8 +78,8 @@ namespace MiniSupermarket.WinForms
             {
                 button.Size = new Size(105, 36); button.Margin = new Padding(0, 0, 8, 8);
             }
-            StyleButton(btnAdd, Color.FromArgb(22, 163, 74)); StyleButton(btnUpdate, Color.FromArgb(37, 99, 235));
-            StyleButton(btnDelete, Color.FromArgb(220, 53, 69)); actions.Controls.AddRange(new Control[] { btnAdd, btnUpdate, btnDelete });
+            WorkspaceUi.StyleButton(btnAdd); WorkspaceUi.StyleButton(btnUpdate, WorkspaceUi.Forest);
+            WorkspaceUi.StyleButton(btnDelete); actions.Controls.AddRange(new Control[] { btnAdd, btnUpdate, btnDelete });
             editLayout.Controls.Add(formTitle, 0, 0); editLayout.SetColumnSpan(formTitle, 2);
             editLayout.Controls.Add(fields, 0, 1); editLayout.Controls.Add(actions, 1, 1); editCard.Controls.Add(editLayout);
 
@@ -97,6 +97,7 @@ namespace MiniSupermarket.WinForms
             dgvCategories.ColumnHeadersHeight = 38; dgvCategories.DefaultCellStyle.Font = new Font("Segoe UI", 9.5F);
             dgvCategories.DefaultCellStyle.SelectionBackColor = Color.FromArgb(219, 234, 254); dgvCategories.DefaultCellStyle.SelectionForeColor = Color.FromArgb(25, 50, 75);
             dgvCategories.RowTemplate.Height = 34;
+            WorkspaceUi.StyleGrid(dgvCategories);
             listLayout.Controls.Add(listTitle, 0, 0); listLayout.Controls.Add(dgvCategories, 0, 1); listCard.Controls.Add(listLayout);
 
             root.Controls.Add(heading, 0, 0); root.Controls.Add(searchCard, 0, 1); root.Controls.Add(editCard, 0, 2); root.Controls.Add(listCard, 0, 3);

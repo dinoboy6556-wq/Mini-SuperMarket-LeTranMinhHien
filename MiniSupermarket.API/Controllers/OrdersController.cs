@@ -10,6 +10,39 @@ namespace MiniSupermarket.API.Controllers;
 [ApiController, Route("api/orders"), Authorize(Roles = "Admin,Cashier")]
 public class OrdersController(SupermarketDbContext db) : ControllerBase
 {
+    [HttpGet]
+    public async Task<IActionResult> List([FromQuery] int page = 1, [FromQuery] int pageSize = 50, CancellationToken cancellationToken = default)
+    {
+        if (page < 1 || page > 100000 || pageSize < 1 || pageSize > 100)
+            return BadRequest(new { message = "Tham số phân trang không hợp lệ." });
+        var query = db.Orders.AsNoTracking();
+        int total = await query.CountAsync(cancellationToken);
+        var items = await query.OrderByDescending(o => o.CreatedAtUtc).ThenByDescending(o => o.Id)
+            .Skip((page - 1) * pageSize).Take(pageSize)
+            .Select(o => new
+            {
+                o.Id, o.CreatedAtUtc, o.CashierUsername, o.Total,
+                CustomerName = db.Customers.Where(c => c.CustomerId == o.CustomerId).Select(c => c.CustomerName).FirstOrDefault(),
+                ItemCount = o.Details.Sum(d => d.Quantity)
+            }).ToListAsync(cancellationToken);
+        return Ok(new { total, page, pageSize, items });
+    }
+
+    [HttpGet("{id:int}")]
+    public async Task<IActionResult> Detail(int id, CancellationToken cancellationToken)
+    {
+        var order = await db.Orders.AsNoTracking().Where(o => o.Id == id).Select(o => new
+        {
+            o.Id, o.CreatedAtUtc, o.CashierUsername, o.Total,
+            CustomerName = db.Customers.Where(c => c.CustomerId == o.CustomerId).Select(c => c.CustomerName).FirstOrDefault(),
+            Details = o.Details.OrderBy(d => d.Id).Select(d => new
+            {
+                d.ProductId, d.ProductName, d.UnitPrice, d.Quantity, LineTotal = d.UnitPrice * d.Quantity
+            }).ToList()
+        }).FirstOrDefaultAsync(cancellationToken);
+        return order is null ? NotFound(new { message = "Không tìm thấy hóa đơn." }) : Ok(order);
+    }
+
     [HttpGet("catalog")]
     public async Task<IActionResult> Catalog([FromQuery] string? keyword)
     {

@@ -5,6 +5,51 @@ namespace MiniSupermarket.WinForms;
 
 internal static class WorkspaceUi
 {
+    public static readonly Color Forest = Color.FromArgb(20, 62, 49);
+    public static readonly Color Primary = Color.FromArgb(22, 112, 78);
+    public static readonly Color PrimaryHover = Color.FromArgb(16, 90, 62);
+    public static readonly Color Ink = Color.FromArgb(29, 52, 44);
+    public static readonly Color Muted = Color.FromArgb(89, 110, 101);
+    public static readonly Color Canvas = Color.FromArgb(241, 246, 243);
+    public static readonly Color Line = Color.FromArgb(222, 233, 226);
+    public static readonly Color Soft = Color.FromArgb(228, 240, 232);
+    public static readonly Color Danger = Color.FromArgb(177, 55, 54);
+
+    public static void StyleButton(Button button, Color? color = null)
+    {
+        var text = button.Text.ToLowerInvariant();
+        var secondary = text.Contains("tải") || text.Contains("làm mới") || text.Contains("bỏ ") || text.Contains("đặt lại");
+        var danger = text.Contains("xóa") || text.Contains("khóa");
+        button.FlatStyle = FlatStyle.Flat;
+        button.FlatAppearance.BorderSize = 0;
+        button.BackColor = color ?? (danger ? Danger : secondary ? Soft : Primary);
+        button.ForeColor = secondary && color is null ? Forest : Color.White;
+        button.FlatAppearance.MouseOverBackColor = secondary && color is null ? Line : danger ? Color.FromArgb(148, 43, 43) : PrimaryHover;
+        button.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+        button.Cursor = Cursors.Hand;
+        button.UseVisualStyleBackColor = false;
+    }
+
+    public static void StyleGrid(DataGridView grid)
+    {
+        grid.EnableHeadersVisualStyles = false;
+        grid.BackgroundColor = Color.White;
+        grid.BorderStyle = BorderStyle.None;
+        grid.GridColor = Line;
+        grid.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+        grid.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
+        grid.ColumnHeadersDefaultCellStyle.BackColor = Soft;
+        grid.ColumnHeadersDefaultCellStyle.ForeColor = Forest;
+        grid.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+        grid.ColumnHeadersHeight = 38;
+        grid.DefaultCellStyle.BackColor = Color.White;
+        grid.DefaultCellStyle.ForeColor = Ink;
+        grid.DefaultCellStyle.SelectionBackColor = Color.FromArgb(204, 231, 215);
+        grid.DefaultCellStyle.SelectionForeColor = Forest;
+        grid.DefaultCellStyle.Font = new Font("Segoe UI", 9.5F);
+        grid.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(247, 250, 248);
+        grid.RowTemplate.Height = 34;
+    }
     public static async Task<T> GetAsync<T>(string path)
     {
         using var client = ApiClientService.CreateAuthenticatedClient();
@@ -44,19 +89,23 @@ internal static class WorkspaceUi
         catch (Exception ex) { MessageBox.Show(ex.Message, "Không thể thực hiện", MessageBoxButtons.OK, MessageBoxIcon.Warning); }
     }
 
-    public static DataGridView Grid() => new()
+    public static DataGridView Grid()
     {
+        var grid = new DataGridView {
         Dock = DockStyle.Fill, ReadOnly = true, AllowUserToAddRows = false, AllowUserToDeleteRows = false,
         MultiSelect = false, RowHeadersVisible = false, SelectionMode = DataGridViewSelectionMode.FullRowSelect,
         AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill, BackgroundColor = Color.White,
         BorderStyle = BorderStyle.None
-    };
+        };
+        StyleGrid(grid);
+        return grid;
+    }
 
     public static Button Button(string text, Func<Task> action)
     {
         var button = new Button { Text = text, AutoSize = true, Height = 36, FlatStyle = FlatStyle.Flat,
             BackColor = Color.FromArgb(37, 99, 235), ForeColor = Color.White, Margin = new Padding(3) };
-        button.FlatAppearance.BorderSize = 0;
+        StyleButton(button);
         button.Click += async (_, _) => { button.Enabled = false; try { await RunAsync(action); } finally { if (!button.IsDisposed) button.Enabled = true; } };
         return button;
     }

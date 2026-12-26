@@ -7,16 +7,20 @@ public sealed class FormQuickReport : Form
 
     public FormQuickReport()
     {
-        var root = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 2, Padding = new Padding(16) };
-        root.RowStyles.Add(new RowStyle(SizeType.Absolute, 55)); root.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
-        var tools = new FlowLayoutPanel { Dock = DockStyle.Fill };
+        var root = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 3, Padding = new Padding(8), BackColor = WorkspaceUi.Canvas };
+        root.RowStyles.Add(new RowStyle(SizeType.Absolute, 60));
+        root.RowStyles.Add(new RowStyle(SizeType.Absolute, 150));
+        root.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+        var tools = new FlowLayoutPanel { Dock = DockStyle.Fill, BackColor = Color.White, Padding = new Padding(10, 6, 0, 0) };
         tools.Controls.AddRange([new Label { Text = "Ngày báo cáo", AutoSize = true, Padding = new Padding(0, 8, 0, 0) }, date, WorkspaceUi.Button("Xem báo cáo", LoadAsync)]);
         var cards = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 3 };
         for (int i = 0; i < 3; i++) cards.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.33f));
-        AddCard(cards, 0, "Tổng số hóa đơn", orders, Color.FromArgb(37, 99, 235));
-        AddCard(cards, 1, "Tổng doanh thu", revenue, Color.FromArgb(22, 130, 85));
-        AddCard(cards, 2, "Mặt hàng bán chạy", best, Color.FromArgb(126, 70, 180));
+        AddCard(cards, 0, "Tổng số hóa đơn", orders, WorkspaceUi.Forest);
+        AddCard(cards, 1, "Tổng doanh thu", revenue, WorkspaceUi.Primary);
+        AddCard(cards, 2, "Mặt hàng bán chạy", best, Color.FromArgb(119, 87, 42));
         root.Controls.Add(tools, 0, 0); root.Controls.Add(cards, 0, 1); Controls.Add(root);
+        root.Controls.Add(new Label { Text = "Chọn ngày và nhấn Xem báo cáo để cập nhật số liệu bán hàng.", Dock = DockStyle.Fill,
+            ForeColor = WorkspaceUi.Muted, Padding = new Padding(8, 10, 0, 0) }, 0, 2);
         Load += async (_, _) => await WorkspaceUi.RunAsync(LoadAsync);
     }
 

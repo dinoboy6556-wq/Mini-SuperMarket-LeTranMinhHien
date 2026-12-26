@@ -20,7 +20,7 @@ public sealed class FormPOS : Form
         var left = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 3 };
         left.RowStyles.Add(new RowStyle(SizeType.Absolute, 48)); left.RowStyles.Add(new RowStyle(SizeType.Percent, 100)); left.RowStyles.Add(new RowStyle(SizeType.Absolute, 48));
         var searchBar = new FlowLayoutPanel { Dock = DockStyle.Fill, WrapContents = false };
-        searchBar.Controls.AddRange([search, WorkspaceUi.Button("Tìm", LoadCatalogAsync)]);
+        searchBar.Controls.AddRange([search, WorkspaceUi.Button("Tìm", () => SearchAsync(false))]);
         var addBar = new FlowLayoutPanel { Dock = DockStyle.Fill };
         addBar.Controls.AddRange([new Label { Text = "Số lượng", AutoSize = true, Padding = new Padding(0, 8, 0, 0) }, quantity, WorkspaceUi.Button("Thêm vào giỏ", () => { AddLine(); return Task.CompletedTask; })]);
         left.Controls.Add(searchBar, 0, 0); left.Controls.Add(catalog, 0, 1); left.Controls.Add(addBar, 0, 2);
@@ -36,7 +36,7 @@ public sealed class FormPOS : Form
         footer.Controls.Add(actions, 0, 3); footer.SetColumnSpan(actions, 2);
         right.Controls.Add(cartGrid, 0, 0); right.Controls.Add(footer, 0, 1); root.Controls.Add(left, 0, 0); root.Controls.Add(right, 1, 0); Controls.Add(root);
         catalog.CellDoubleClick += async (_, e) => { if (e.RowIndex >= 0) await WorkspaceUi.RunAsync(() => { AddLine(); return Task.CompletedTask; }); };
-        search.KeyDown += async (_, e) => { if (e.KeyCode == Keys.Enter) { e.SuppressKeyPress = true; await WorkspaceUi.RunAsync(LoadCatalogAsync); } };
+        search.KeyDown += async (_, e) => { if (e.KeyCode == Keys.Enter) { e.SuppressKeyPress = true; await WorkspaceUi.RunAsync(() => SearchAsync(true)); } };
         cash.ValueChanged += (_, _) => RefreshCart();
         Load += async (_, _) => await WorkspaceUi.RunAsync(LoadCatalogAsync);
         RefreshCart();
@@ -45,6 +45,30 @@ public sealed class FormPOS : Form
     private async Task LoadCatalogAsync()
     {
         catalog.DataSource = await WorkspaceUi.GetAsync<List<PosProduct>>($"orders/catalog?keyword={Uri.EscapeDataString(search.Text.Trim())}");
+    }
+
+    private async Task SearchAsync(bool addScannedBarcode)
+    {
+        string keyword = search.Text.Trim();
+        if (addScannedBarcode && keyword.Length >= 8 && keyword.All(char.IsDigit))
+        {
+            try
+            {
+                var product = await WorkspaceUi.GetAsync<PosProduct>($"ado-products/barcode/{Uri.EscapeDataString(keyword)}");
+                catalog.DataSource = new List<PosProduct> { product };
+                if (catalog.Rows.Count > 0 && catalog.Columns.Count > 0)
+                    catalog.CurrentCell = catalog.Rows[0].Cells[0];
+                AddLine();
+                search.Clear();
+                quantity.Value = 1;
+                return;
+            }
+            catch (HttpRequestException ex) when (ex.Message.StartsWith("404:", StringComparison.Ordinal))
+            {
+                // Nếu không khớp mã vạch, tiếp tục tìm theo tên hoặc chuỗi nhập.
+            }
+        }
+        await LoadCatalogAsync();
     }
 
     private void AddLine()
