@@ -10,6 +10,10 @@ public class SaleOrder
     [StringLength(50)] public string CashierUsername { get; set; } = "";
     public int? CustomerId { get; set; }
     public decimal Total { get; set; }
+    // Lưu số điểm thực cộng để hủy hóa đơn có thể hoàn tác chính xác.
+    public int RewardPointsAwarded { get; set; }
+    // Hóa đơn mẫu lịch sử không trừ kho, còn hóa đơn bán thực tế thì có.
+    public bool InventoryWasDeducted { get; set; } = true;
     public ICollection<OrderDetail> Details { get; set; } = new List<OrderDetail>();
 }
 

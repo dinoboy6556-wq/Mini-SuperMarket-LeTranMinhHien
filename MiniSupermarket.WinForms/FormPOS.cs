@@ -104,13 +104,13 @@ public sealed class FormPOS : Form
         { CustomerPhone = phone.Text.Trim(), CashReceived = cash.Value, Items = cart.Select(x => new { x.ProductId, x.Quantity, x.UnitPrice }).ToList() });
         var lines = cart.ToList();
         cart.Clear(); phone.Clear(); cash.Value = 0; RefreshCart();
-        if (MessageBox.Show($"Hóa đơn #{receipt.Id}\nTổng tiền {receipt.Total:N0} đ\nTrả lại {receipt.Change:N0} đ\nXem trước bản in?", "Thanh toán thành công", MessageBoxButtons.YesNo) == DialogResult.Yes)
+        if (MessageBox.Show($"Hóa đơn #{receipt.Id}\nTổng tiền {receipt.Total:N0} đ\nĐiểm thưởng cộng: {receipt.RewardPointsAwarded:N0}\nTrả lại {receipt.Change:N0} đ\nXem trước bản in?", "Thanh toán thành công", MessageBoxButtons.YesNo) == DialogResult.Yes)
         {
             using var document = new PrintDocument();
             document.PrintPage += (_, e) =>
             {
                 using var font = new Font("Segoe UI", 11);
-                string text = $"NUTRI MART\nHóa đơn #{receipt.Id}\n\n" + string.Join("\n", lines.Select(x => $"{x.ProductName} × {x.Quantity}  {x.TotalPrice:N0} đ")) + $"\n\nTổng: {receipt.Total:N0} đ\nTrả lại: {receipt.Change:N0} đ";
+                string text = $"NUTRI MART\nHóa đơn #{receipt.Id}\n\n" + string.Join("\n", lines.Select(x => $"{x.ProductName} × {x.Quantity}  {x.TotalPrice:N0} đ")) + $"\n\nTổng: {receipt.Total:N0} đ\nĐiểm thưởng: {receipt.RewardPointsAwarded:N0}\nTrả lại: {receipt.Change:N0} đ";
                 e.Graphics?.DrawString(text, font, Brushes.Black, e.MarginBounds);
             };
             using var preview = new PrintPreviewDialog { Document = document }; preview.ShowDialog(this);
@@ -120,5 +120,5 @@ public sealed class FormPOS : Form
 
     public class PosProduct { public int ProductId { get; set; } public string Barcode { get; set; } = ""; public string ProductName { get; set; } = ""; public decimal Price { get; set; } public int StockQuantity { get; set; } }
     private class CartLine { public int ProductId { get; set; } public string ProductName { get; set; } = ""; public decimal UnitPrice { get; set; } public int Quantity { get; set; } public decimal TotalPrice => UnitPrice * Quantity; }
-    public class CheckoutResult { public int Id { get; set; } public decimal Total { get; set; } public decimal Change { get; set; } }
+    public class CheckoutResult { public int Id { get; set; } public decimal Total { get; set; } public decimal Change { get; set; } public int RewardPointsAwarded { get; set; } }
 }

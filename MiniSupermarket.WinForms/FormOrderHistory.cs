@@ -24,7 +24,11 @@ public sealed class FormOrderHistory : Form
         previous.Enabled = next.Enabled = false;
         previous.Click += async (_, _) => await NavigateAsync(-1);
         next.Click += async (_, _) => await NavigateAsync(1);
-        tools.Controls.AddRange([WorkspaceUi.Button("Tải lại", LoadPageAsync), previous, next, pageLabel]);
+        tools.Controls.AddRange([
+            WorkspaceUi.Button("Tải lại", LoadPageAsync),
+            WorkspaceUi.Button("Hủy hóa đơn", CancelSelectedAsync),
+            previous, next, pageLabel
+        ]);
         ConfigureGrid(orders, ("Id", "Mã hóa đơn", 75), ("LocalTime", "Thời gian", 145),
             ("CashierUsername", "Thu ngân", 100), ("CustomerName", "Khách hàng", 140),
             ("ItemCount", "Số lượng", 70), ("Total", "Tổng tiền", 110));
@@ -93,6 +97,17 @@ public sealed class FormOrderHistory : Form
         if (IsDisposed || version != selectionVersion) return;
         lines.DataSource = detail.Details;
         summary.Text = $"Hóa đơn #{detail.Id}  ·  {detail.LocalTime}  ·  {detail.CustomerName ?? "Khách vãng lai"}  ·  {detail.Total:N0} đ";
+    }
+
+    private async Task CancelSelectedAsync()
+    {
+        if (orders.CurrentRow?.DataBoundItem is not OrderRow selected)
+            throw new InvalidOperationException("Chọn hóa đơn cần hủy.");
+        if (MessageBox.Show($"Hủy hóa đơn #{selected.Id} và hoàn tác tồn kho, điểm thưởng?",
+                "Xác nhận hủy hóa đơn", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes)
+            return;
+        await WorkspaceUi.SendAsync<bool>(HttpMethod.Delete, $"orders/{selected.Id}");
+        await LoadPageAsync();
     }
 
     public class OrderPage { public int Total { get; set; } public List<OrderRow> Items { get; set; } = []; }

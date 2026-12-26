@@ -109,7 +109,13 @@ public static class DemoDataSeeder
         {
             var date = new DateTime(2025, 1, i + 1, 3, 17, 0, DateTimeKind.Utc);
             if (existingDates.Contains(date)) continue;
-            var order = new SaleOrder { CreatedAtUtc = date, CashierUsername = "cashier01", CustomerId = demoCustomers[i].CustomerId };
+            var order = new SaleOrder
+            {
+                CreatedAtUtc = date,
+                CashierUsername = "cashier01",
+                CustomerId = demoCustomers[i].CustomerId,
+                InventoryWasDeducted = false
+            };
             foreach (int index in new[] { i, (i + 4) % demoProducts.Count })
             {
                 var product = demoProducts[index];

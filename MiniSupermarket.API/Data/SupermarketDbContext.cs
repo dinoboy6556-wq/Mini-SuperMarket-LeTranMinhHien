@@ -21,6 +21,8 @@ public sealed class SupermarketDbContext(DbContextOptions<SupermarketDbContext> 
         modelBuilder.Entity<StaffUser>().HasIndex(user => user.Username).IsUnique();
         modelBuilder.Entity<SaleOrder>().ToTable("Orders");
         modelBuilder.Entity<SaleOrder>().Property(order => order.Total).HasPrecision(18, 2);
+        modelBuilder.Entity<SaleOrder>().Property(order => order.RewardPointsAwarded).HasDefaultValue(0);
+        modelBuilder.Entity<SaleOrder>().Property(order => order.InventoryWasDeducted).HasDefaultValue(true);
         modelBuilder.Entity<SaleOrder>().HasMany(order => order.Details).WithOne(detail => detail.SaleOrder)
             .HasForeignKey(detail => detail.SaleOrderId).OnDelete(DeleteBehavior.Cascade);
         modelBuilder.Entity<OrderDetail>().ToTable("OrderDetails");
